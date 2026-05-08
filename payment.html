@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Payment Method — Snazzys</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--black:#111;--white:#fff;--beige:#F5F1EA;--beige-dark:#EDE8DF;--orange:#FF4D2E;--orange-dark:#e03a1c;--gray:#888;--light:#f0ede8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--beige);color:var(--black);min-height:100vh;display:flex;flex-direction:column}
+.announcement-bar{background:var(--black);color:var(--white);text-align:center;padding:10px 20px;font-size:12px;font-weight:500;letter-spacing:.08em}
+.announcement-bar span{color:var(--orange);margin:0 4px}
+nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.07);box-shadow:0 2px 24px rgba(0,0,0,.05)}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;letter-spacing:-.02em;color:var(--black);text-decoration:none}
+.nav-logo span{color:var(--orange)}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--black);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--orange)}
+.nav-back svg{transition:transform .2s}
+.nav-back:hover svg{transform:translateX(-3px)}
+
+/* Layout */
+.wrap{flex:1;max-width:1100px;margin:0 auto;padding:48px 32px;width:100%;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+@media(max-width:880px){.wrap{grid-template-columns:1fr;padding:32px 20px;gap:28px}}
+
+/* Stepper */
+.stepper{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#aaa}
+.step .dot{width:28px;height:28px;border-radius:50%;background:#e6e1d8;color:#888;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.step.active{color:var(--black)}
+.step.active .dot{background:var(--orange);color:#fff;box-shadow:0 6px 16px rgba(255,77,46,.35)}
+.step.done .dot{background:var(--black);color:#fff}
+.step.done{color:var(--black)}
+.step-bar{width:36px;height:2px;background:#e6e1d8}
+.step.done + .step-bar{background:var(--black)}
+
+/* Card */
+.card{background:#fff;border-radius:10px;padding:32px;box-shadow:0 18px 48px rgba(0,0,0,.06)}
+.card h1{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+.card .sub{font-size:13px;color:#666;margin-bottom:24px}
+.eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:.25em;color:var(--orange);text-transform:uppercase;margin-bottom:10px}
+
+/* Form */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#666}
+.field input,.field select,.field textarea{padding:13px 14px;border:1.5px solid #e0ddd8;border-radius:6px;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;background:#fff;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,77,46,.12)}
+.field .hint{font-size:11px;color:#888}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;background:var(--black);color:#fff;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:background .25s,transform .25s}
+.btn:hover{background:var(--orange);transform:translateY(-2px)}
+.btn.full{width:100%}
+.btn-ghost{background:transparent;color:var(--black);border:1.5px solid #e0ddd8}
+.btn-ghost:hover{background:#f7f4ee;color:var(--black)}
+.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+
+/* Summary */
+.summary{background:#fff;border-radius:10px;padding:28px;box-shadow:0 18px 48px rgba(0,0,0,.06);position:sticky;top:96px}
+.summary h3{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;color:#444}
+.sum-row.total{font-weight:800;font-size:16px;border-top:1px solid #eee;margin-top:10px;padding-top:14px;color:var(--black)}
+.sum-item{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:#555}
+.sum-item-name{flex:1;padding-right:8px}
+.divider{height:1px;background:#eee;margin:14px 0}
+
+/* Payment options */
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:560px){.pay-grid{grid-template-columns:1fr}}
+.pay-tile{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px solid #e0ddd8;border-radius:8px;background:#fff;cursor:pointer;text-decoration:none;color:var(--black);transition:all .2s;font-family:'Poppins',sans-serif}
+.pay-tile:hover{border-color:var(--orange);background:#fff8f6;transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,77,46,.12)}
+.pay-tile .icon{width:44px;height:44px;border-radius:8px;background:#f5f1ea;display:flex;align-items:center;justify-content:center;color:var(--orange);flex-shrink:0}
+.pay-tile .pt-title{font-weight:700;font-size:14px;margin-bottom:2px}
+.pay-tile .pt-desc{font-size:11px;color:#888;letter-spacing:.04em}
+
+/* Confirmation */
+.success-card{text-align:center;padding:56px 32px}
+.success-icon{width:88px;height:88px;border-radius:50%;background:#28a745;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:44px;animation:popIn .5s cubic-bezier(.4,0,.2,1)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.success-card h1{font-family:'Montserrat',sans-serif;font-size:36px;font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
+.success-card .sub{font-size:14px;color:#666;margin-bottom:28px}
+.order-meta{display:inline-flex;flex-direction:column;gap:6px;background:#f7f4ee;padding:18px 28px;border-radius:8px;margin-bottom:28px}
+.order-meta .label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;color:#888;text-transform:uppercase}
+.order-meta .val{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;color:var(--black);letter-spacing:.05em}
+
+/* UPI specific */
+.upi-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 22px}
+@media(max-width:560px){.upi-apps{grid-template-columns:repeat(2,1fr)}}
+.upi-app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border:1.5px solid #e0ddd8;border-radius:8px;cursor:pointer;background:#fff;transition:all .2s;font-size:12px;font-weight:600}
+.upi-app:hover{border-color:var(--orange);background:#fff8f6;transform:translateY(-2px)}
+.upi-app .badge{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:'Montserrat',sans-serif;font-size:14px}
+.upi-or{text-align:center;color:#888;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:14px 0;position:relative}
+.upi-or::before,.upi-or::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:#e6e1d8}
+.upi-or::before{left:0}.upi-or::after{right:0}
+
+/* COD note */
+.cod-note{background:#fff8f6;border:1.5px dashed var(--orange);border-radius:8px;padding:18px;font-size:13px;color:#444;line-height:1.6;margin-bottom:8px}
+.cod-note strong{color:var(--orange)}
+
+/* Footer */
+footer{background:var(--black);color:var(--white);padding:36px 32px;text-align:center;margin-top:48px}
+footer .footer-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:#fff;text-decoration:none}
+footer .footer-logo span{color:var(--orange)}
+.footer-copy{font-size:12px;opacity:.6;margin-top:14px}
+</style>
+</head>
+<body>
+
+<div class="announcement-bar">🔒 Secure Checkout &nbsp;<span>•</span>&nbsp; SSL Encrypted &nbsp;<span>•</span>&nbsp; 100% Safe Payments</div>
+<nav>
+  <div class="nav-inner">
+    <a href="main_3.html" class="nav-logo">Snazzys<span>.</span></a>
+    <a href="address.html" class="nav-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Address
+    </a>
+  </div>
+</nav>
+
+<div class="wrap">
+  
+<div class="stepper">
+  <div class="step done"><span class="dot">1</span> Address</div>
+  <div class="step-bar"></div>
+  <div class="step active"><span class="dot">2</span> Payment</div>
+  <div class="step-bar"></div>
+  <div class="step "><span class="dot">3</span> Details</div>
+  <div class="step-bar"></div>
+  <div class="step "><span class="dot">✓</span> Done</div>
+</div>
+
+  <section class="card">
+    <div class="eyebrow">Step 2 of 3</div>
+    <h1>Choose Payment Method</h1>
+    <p class="sub">All payments are 100% secure and encrypted.</p>
+    <div class="pay-grid">
+      <a href="pay-upi.html" class="pay-tile">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <div><div class="pt-title">UPI</div><div class="pt-desc">GPay, PhonePe, Paytm</div></div>
+      </a>
+      <a href="pay-card.html" class="pay-tile">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <div><div class="pt-title">Credit / Debit Card</div><div class="pt-desc">Visa, Mastercard, Rupay</div></div>
+      </a>
+      <a href="pay-emi.html" class="pay-tile">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div><div class="pt-title">EMI</div><div class="pt-desc">Easy installments 3–12 mo</div></div>
+      </a>
+      <a href="pay-cash.html" class="pay-tile">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <div><div class="pt-title">Cash on Delivery</div><div class="pt-desc">Pay when you receive</div></div>
+      </a>
+    </div>
+    <div class="actions">
+      <a href="address.html" class="btn btn-ghost">← Back</a>
+    </div>
+  </section>
+  
+<aside class="summary">
+  <h3>Order Summary</h3>
+  <div id="sumItems"><!-- dynamically populated --></div>
+  <div class="divider"></div>
+  <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">—</span></div>
+  <div class="sum-row"><span>Shipping</span><span style="color:#28a745;font-weight:600">FREE</span></div>
+  <div class="sum-row" id="sumDiscountRow" style="display:none"><span id="sumCouponLabel">Discount</span><span id="sumDiscount" style="color:#28a745">—</span></div>
+  <div class="sum-row total"><span>Total</span><span id="sumTotal">—</span></div>
+</aside>
+
+</div>
+
+<footer>
+  <a href="main_3.html" class="footer-logo">Snazzys<span>.</span></a>
+  <div class="footer-copy">© 2025 Snazzys. Pure Comfort. Premium Cotton.</div>
+</footer>
+
+<script>
+// ── SHARED ORDER SUMMARY RENDERER ──
+// Reads snazzy_checkout from localStorage and populates the sidebar summary
+function renderOrderSummary() {
+  const co = JSON.parse(localStorage.getItem('snazzy_checkout') || '{}');
+  const items = co.items || [];
+  const subtotal = co.subtotal || 0;
+  const discount = co.discount || 0;
+  const total = co.total || subtotal;
+  const coupon = co.coupon || null;
+
+  // Items list
+  const sumItems = document.getElementById('sumItems');
+  if (sumItems && items.length) {
+    sumItems.innerHTML = items.map(it => {
+      const qty = it.qty || 1;
+      const lineTotal = it.price * qty;
+      return `<div class="sum-item">
+        <span class="sum-item-name">${it.name} × ${qty}</span>
+        <span>₹${lineTotal.toLocaleString('en-IN')}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // Totals
+  const subEl = document.getElementById('sumSubtotal');
+  const totEl = document.getElementById('sumTotal');
+  const discRow = document.getElementById('sumDiscountRow');
+  const discEl = document.getElementById('sumDiscount');
+  const totalEl = document.getElementById('sumTotal');
+
+  if (subEl) subEl.textContent = '₹' + subtotal.toLocaleString('en-IN');
+  if (totalEl) totalEl.textContent = '₹' + total.toLocaleString('en-IN');
+
+  if (discRow) {
+    if (discount > 0 && coupon) {
+      discRow.style.display = 'flex';
+      if (discEl) discEl.textContent = '−₹' + discount.toLocaleString('en-IN');
+    } else {
+      discRow.style.display = 'none';
+    }
+  }
+
+  // Update any hardcoded amount references in page text
+  document.querySelectorAll('[data-order-total]').forEach(el => {
+    el.textContent = '₹' + total.toLocaleString('en-IN');
+  });
+}
+window.addEventListener('DOMContentLoaded', renderOrderSummary);
+
+</script>
+<script>
+// ── SHARED ORDER SUMMARY RENDERER ──
+// Reads snazzy_checkout from localStorage and populates the sidebar summary
+function renderOrderSummary() {
+  const co = JSON.parse(localStorage.getItem('snazzy_checkout') || '{}');
+  const items = co.items || [];
+  const subtotal = co.subtotal || 0;
+  const discount = co.discount || 0;
+  const total = co.total || subtotal;
+  const coupon = co.coupon || null;
+
+  // Items list
+  const sumItems = document.getElementById('sumItems');
+  if (sumItems && items.length) {
+    sumItems.innerHTML = items.map(it => {
+      const qty = it.qty || 1;
+      const lineTotal = it.price * qty;
+      return `<div class="sum-item">
+        <span class="sum-item-name">${it.name} × ${qty}</span>
+        <span>₹${lineTotal.toLocaleString('en-IN')}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // Totals
+  const subEl = document.getElementById('sumSubtotal');
+  const totEl = document.getElementById('sumTotal');
+  const discRow = document.getElementById('sumDiscountRow');
+  const discEl = document.getElementById('sumDiscount');
+  const totalEl = document.getElementById('sumTotal');
+
+  if (subEl) subEl.textContent = '₹' + subtotal.toLocaleString('en-IN');
+  if (totalEl) totalEl.textContent = '₹' + total.toLocaleString('en-IN');
+
+  if (discRow) {
+    if (discount > 0 && coupon) {
+      discRow.style.display = 'flex';
+      if (discEl) discEl.textContent = '−₹' + discount.toLocaleString('en-IN');
+    } else {
+      discRow.style.display = 'none';
+    }
+  }
+
+  // Update any hardcoded amount references in page text
+  document.querySelectorAll('[data-order-total]').forEach(el => {
+    el.textContent = '₹' + total.toLocaleString('en-IN');
+  });
+}
+window.addEventListener('DOMContentLoaded', renderOrderSummary);
+
+</script>
+</body></html>

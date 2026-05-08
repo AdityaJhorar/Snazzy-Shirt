@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Track Order — Snazzys Shirt</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--black:#111;--white:#fff;--beige:#F5F1EA;--beige-dark:#EDE8DF;--orange:#FF4D2E;--orange-dark:#e03a1c;--gray:#888;--light-gray:#f0ede8;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--white);color:var(--black);line-height:1.65;}
+.announcement-bar{background:var(--black);color:var(--white);text-align:center;padding:10px 20px;font-size:12px;font-weight:500;letter-spacing:.08em;}
+.announcement-bar span{color:var(--orange);margin:0 4px;}
+nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.07);box-shadow:0 2px 24px rgba(0,0,0,.05);}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.nav-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.02em;color:var(--black);text-decoration:none;}
+.nav-logo span{color:var(--orange);}
+.nav-back{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--black);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.nav-back:hover{color:var(--orange);}
+.page-hero{background:var(--beige);padding:64px 24px 56px;text-align:center;border-bottom:1px solid rgba(0,0,0,.06);}
+.page-hero .crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:14px;}
+.page-hero .crumb a{color:var(--gray);text-decoration:none;}
+.page-hero .crumb a:hover{color:var(--orange);}
+.page-hero h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:44px;letter-spacing:-.02em;line-height:1.1;}
+.page-hero h1 span{color:var(--orange);}
+.page-hero p{margin-top:14px;color:#555;font-size:15px;max-width:680px;margin-left:auto;margin-right:auto;}
+main{max-width:920px;margin:0 auto;padding:56px 24px 80px;}
+section{margin-bottom:42px;}
+h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+h2::before{content:"";width:6px;height:22px;background:var(--orange);border-radius:2px;}
+h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px;}
+p,li{font-size:14.5px;color:#333;}
+ul,ol{padding-left:22px;margin:10px 0;}
+li{margin-bottom:6px;}
+.card{background:var(--beige);border-radius:8px;padding:22px 24px;margin-top:14px;}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;}
+th,td{border:1px solid rgba(0,0,0,.1);padding:10px 14px;text-align:left;}
+th{background:var(--beige-dark);font-family:'Montserrat',sans-serif;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em;}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.btn{display:inline-block;padding:12px 22px;background:var(--black);color:var(--white);text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border-radius:2px;transition:.2s;border:none;cursor:pointer;}
+.btn:hover{background:var(--orange);}
+.btn.outline{background:transparent;color:var(--black);border:2px solid var(--black);}
+.btn.outline:hover{background:var(--black);color:var(--white);}
+input,textarea,select{font-family:'Poppins',sans-serif;width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:2px;font-size:14px;margin-bottom:12px;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange);}
+.faq-item{border-bottom:1px solid rgba(0,0,0,.08);}
+.faq-item summary{cursor:pointer;padding:18px 0;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+.faq-item summary::after{content:"+";font-size:22px;color:var(--orange);font-weight:400;transition:.2s;}
+.faq-item[open] summary::after{content:"−";}
+.faq-item p{padding:0 0 18px;color:#555;}
+footer{background:var(--black);color:#aaa;padding:36px 24px;text-align:center;font-size:13px;margin-top:40px;}
+footer a{color:var(--orange);text-decoration:none;}
+.support-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;}
+.support-nav a{padding:8px 14px;background:var(--white);border:1px solid rgba(0,0,0,.08);border-radius:999px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--black);text-decoration:none;transition:.2s;}
+.support-nav a:hover,.support-nav a.active{background:var(--orange);color:var(--white);border-color:var(--orange);}
+@media(max-width:640px){.page-hero h1{font-size:32px;}main{padding:40px 18px 60px;}}
+</style>
+</head><body>
+
+<div class="announcement-bar">FREE SHIPPING ON ORDERS OVER <span>₹999</span> · USE CODE <span>SNAZZY10</span> FOR 10% OFF</div>
+<nav><div class="nav-inner">
+  <a href="main_3.html" class="nav-logo">SNAZZYS<span>.</span></a>
+  <a href="main_3.html" class="nav-back">← Back to Store</a>
+</div></nav>
+
+<header class="page-hero">
+  <div class="crumb"><a href="main_3.html">Home</a> &nbsp;/&nbsp; Support &nbsp;/&nbsp; Track Order</div>
+  <h1>Track Your <span>Order</span></h1>
+  <p>Real-time updates on your shipment, every step of the way.</p>
+  <div class="support-nav"><a href="shipping-info.html" class="">Shipping Info</a><a href="returns-exchange.html" class="">Returns &amp; Exchange</a><a href="size-guide.html" class="">Size Guide</a><a href="faq.html" class="">FAQ</a><a href="track-order.html" class="active">Track Order</a></div>
+</header>
+<main>
+<section><h2>Track Your Package</h2>
+<p>Enter your order ID and the email address used at checkout. We'll show you the latest status of your shipment.</p>
+<div class="card">
+<form onsubmit="event.preventDefault();document.getElementById('trackResult').style.display='block';document.getElementById('trackResult').scrollIntoView({behavior:'smooth'});">
+<label><strong>Order ID</strong></label>
+<input type="text" placeholder="e.g. SNZ-12345" required/>
+<label><strong>Email Address</strong></label>
+<input type="email" placeholder="you@example.com" required/>
+<button type="submit" class="btn">Track Order</button>
+</form>
+</div>
+<div id="trackResult" style="display:none;margin-top:24px;">
+<h3>Order Status: In Transit</h3>
+<table>
+<tr><th>Date</th><th>Status</th><th>Location</th></tr>
+<tr><td>Today, 9:42 AM</td><td>Out for delivery</td><td>Local hub, your city</td></tr>
+<tr><td>Yesterday</td><td>Arrived at city hub</td><td>Mumbai sorting facility</td></tr>
+<tr><td>2 days ago</td><td>Shipped from warehouse</td><td>Bengaluru, KA</td></tr>
+<tr><td>3 days ago</td><td>Order confirmed</td><td>—</td></tr>
+</table>
+<p style="margin-top:14px;color:#666;font-size:13px;"><em>Demo data shown — real tracking is fetched from our courier partners.</em></p>
+</div></section>
+<section><h2>Other Ways to Track</h2>
+<ul>
+<li>Check the tracking link in your shipping confirmation email.</li>
+<li>Log in to your account and visit <strong>My Orders</strong>.</li>
+<li>Reply to our WhatsApp confirmation message with your order ID.</li>
+</ul></section>
+<section><h2>Delivery Issues?</h2>
+<p>If your package is delayed beyond the estimated date or marked delivered but not received, contact us within 48 hours at <strong>support@snazzys.in</strong> and we'll resolve it immediately.</p>
+<div class="cta-row"><a class="btn" href="shipping-info.html">View Shipping Info</a><a class="btn outline" href="faq.html">FAQ</a></div></section>
+</main>
+<footer>© 2024 Snazzys Shirt · <a href="main_3.html">Return to homepage</a></footer>
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Create Account — Snazzys Shirt</title>
+<meta name="description" content="Create a Snazzys account to track orders, save your wishlist, and check out faster."/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--black:#111;--white:#fff;--beige:#F5F1EA;--beige-dark:#EDE8DF;--orange:#FF4D2E;--orange-dark:#e03a1c;--gray:#888;--light-gray:#f0ede8;--err:#d63838;--ok:#22a06b;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--white);color:var(--black);line-height:1.6;}
+.announcement-bar{background:var(--black);color:var(--white);text-align:center;padding:10px 20px;font-size:12px;font-weight:500;letter-spacing:.08em;}
+.announcement-bar span{color:var(--orange);margin:0 4px;}
+nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.07);box-shadow:0 2px 24px rgba(0,0,0,.05);}
+.nav-inner{max-width:1380px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.nav-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.02em;color:var(--black);text-decoration:none;}
+.nav-logo span{color:var(--orange);}
+.nav-back{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--black);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.nav-back:hover{color:var(--orange);}
+
+.auth-wrap{min-height:calc(100vh - 64px - 38px - 70px);display:grid;grid-template-columns:1.05fr 1fr;}
+.auth-side{background:var(--beige);padding:60px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+.auth-side::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,46,.18),transparent 70%);}
+.auth-side h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:46px;line-height:1.05;letter-spacing:-.02em;}
+.auth-side h2 span{color:var(--orange);}
+.auth-side p{margin-top:18px;color:#444;font-size:15px;max-width:420px;}
+.auth-side ul{margin-top:30px;list-style:none;display:flex;flex-direction:column;gap:14px;}
+.auth-side li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#333;}
+.auth-side li svg{flex-shrink:0;margin-top:2px;color:var(--orange);}
+.auth-side .crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);}
+.auth-side .crumb a{color:var(--gray);text-decoration:none;}
+.auth-side .crumb a:hover{color:var(--orange);}
+
+.auth-form{padding:60px 56px;display:flex;align-items:center;justify-content:center;}
+.auth-card{width:100%;max-width:440px;}
+.auth-card h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;letter-spacing:-.01em;}
+.auth-card .sub{margin-top:8px;color:#666;font-size:14px;}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;}
+.social button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid #e0ddd6;background:var(--white);border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:'Poppins',sans-serif;}
+.social button:hover{border-color:var(--black);transform:translateY(-1px);}
+.divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--gray);font-size:11px;letter-spacing:.16em;text-transform:uppercase;}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:#e6e3dc;}
+
+form .field{margin-bottom:14px;}
+form label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;color:#222;}
+.input-wrap{position:relative;}
+input[type=email],input[type=password],input[type=text]{font-family:'Poppins',sans-serif;width:100%;padding:13px 14px;border:1.5px solid #e0ddd6;border-radius:4px;font-size:14px;transition:.2s;background:var(--white);}
+input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,77,46,.12);}
+input.err{border-color:var(--err);}
+.toggle-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gray);padding:6px;}
+.toggle-eye:hover{color:var(--black);}
+.field-msg{font-size:12px;margin-top:4px;color:var(--err);min-height:14px;}
+
+.name-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.phone-wrap{display:flex;}
+.phone-prefix{display:flex;align-items:center;gap:6px;padding:13px 12px;border:1.5px solid #e0ddd6;border-right:none;border-radius:4px 0 0 4px;background:#f7f5f1;font-size:13px;font-weight:600;color:#333;white-space:nowrap;user-select:none;}
+.phone-prefix span{font-size:16px;line-height:1;}
+.phone-wrap input[type=tel]{border-radius:0 4px 4px 0;flex:1;padding:13px 14px;border:1.5px solid #e0ddd6;font-family:'Poppins',sans-serif;font-size:14px;transition:.2s;background:var(--white);width:100%;}
+.phone-wrap input[type=tel]:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,77,46,.12);}
+.phone-wrap input[type=tel].err{border-color:var(--err);}
+input[type=tel]::-webkit-inner-spin-button,input[type=tel]::-webkit-outer-spin-button{-webkit-appearance:none;}
+
+.terms-row{display:flex;align-items:flex-start;gap:8px;margin:6px 0 18px;font-size:13px;}
+.terms-row input[type=checkbox]{accent-color:var(--orange);width:14px;height:14px;cursor:pointer;flex-shrink:0;margin-top:3px;}
+.terms-row label{font-size:13px;color:#444;font-weight:400;text-transform:none;letter-spacing:0;cursor:pointer;}
+.terms-row a{color:var(--orange);font-weight:600;text-decoration:none;}
+.terms-row a:hover{text-decoration:underline;}
+
+.strength-bar{margin-top:6px;height:4px;border-radius:2px;background:#e6e3dc;overflow:hidden;}
+.strength-bar-fill{height:100%;border-radius:2px;transition:.3s;width:0;}
+.strength-label{font-size:11px;margin-top:4px;color:var(--gray);}
+
+.btn-primary{width:100%;padding:14px;background:var(--black);color:var(--white);border:none;border-radius:4px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s;}
+.btn-primary:hover{background:var(--orange);transform:translateY(-1px);}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.alt-link{text-align:center;margin-top:22px;font-size:14px;color:#555;}
+.alt-link a{color:var(--orange);font-weight:700;text-decoration:none;}
+.alt-link a:hover{text-decoration:underline;}
+.success-banner{display:none;background:#eafbf3;border:1px solid var(--ok);color:#0d7a4f;padding:12px 14px;border-radius:4px;margin-bottom:16px;font-size:13.5px;}
+.success-banner.show{display:block;}
+
+footer{background:var(--black);color:#aaa;padding:30px 24px;text-align:center;font-size:13px;}
+footer a{color:var(--orange);text-decoration:none;margin:0 6px;}
+
+@media(max-width:900px){
+  .auth-wrap{grid-template-columns:1fr;}
+  .auth-side{padding:40px 28px;}
+  .auth-side h2{font-size:32px;}
+  .auth-form{padding:40px 22px;}
+  .name-row{grid-template-columns:1fr;}
+}
+</style>
+</head><body>
+
+<div class="announcement-bar">FREE SHIPPING ON ORDERS OVER <span>₹999</span> · USE CODE <span>SNAZZY10</span> FOR 10% OFF</div>
+<nav><div class="nav-inner">
+  <a href="main_3.html" class="nav-logo">SNAZZYS<span>.</span></a>
+  <a href="main_3.html" class="nav-back">← Back to Store</a>
+</div></nav>
+
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <div>
+      <div class="crumb"><a href="main_3.html">Home</a> &nbsp;/&nbsp; Account &nbsp;/&nbsp; Create Account</div>
+      <h2 style="margin-top:14px;">Join the <span>crew.</span></h2>
+      <p>Create your free Snazzys account and unlock a smarter way to shop. It only takes 30 seconds.</p>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>One-tap checkout with saved addresses</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Track every order in real time</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Exclusive member drops & early access</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Wishlist synced across all your devices</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Loyalty points on every purchase</li>
+      </ul>
+    </div>
+    <p style="font-size:12px;color:var(--gray);margin-top:30px;">Need help? <a href="faq.html" style="color:var(--orange);text-decoration:none;font-weight:600;">Visit FAQ</a> or <a href="track-order.html" style="color:var(--orange);text-decoration:none;font-weight:600;">Track an order</a></p>
+  </aside>
+
+  <main class="auth-form">
+    <div class="auth-card">
+      <h1>Create account</h1>
+      <p class="sub">Already a member? <a href="sign-in.html" style="color:var(--orange);font-weight:700;text-decoration:none;">Sign in instead.</a></p>
+
+      <div class="success-banner" id="successBanner">✓ Account created! Welcome to Snazzys. Redirecting…</div>
+
+      <div class="social">
+        <button type="button" onclick="socialSignUp('Google')">
+          <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.3l-6.2-5.2c-2 1.5-4.5 2.5-7.2 2.5-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C40.9 36 44 30.6 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Google
+        </button>
+        <button type="button" onclick="socialSignUp('Apple')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.9 2.2-3.9-1.2-1.7-3-2-3.7-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5.9-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.8-4.2zM14.2 5c.7-.8 1.2-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+          Apple
+        </button>
+      </div>
+
+      <div class="divider">or sign up with email</div>
+
+      <form id="createAccountForm" novalidate>
+        <div class="name-row">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="Riya" required/>
+            <div class="field-msg" id="firstNameMsg"></div>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder="Sharma" required/>
+            <div class="field-msg" id="lastNameMsg"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required/>
+          <div class="field-msg" id="emailMsg"></div>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <div class="phone-wrap">
+            <div class="phone-prefix"><span>🇮🇳</span> +91</div>
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel" placeholder="98765 43210" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" required/>
+          </div>
+          <div class="field-msg" id="mobileMsg"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Create a strong password" required oninput="checkStrength(this.value)"/>
+            <button type="button" class="toggle-eye" onclick="toggleEye('password',this)" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="strength-bar"><div class="strength-bar-fill" id="strengthFill"></div></div>
+          <div class="strength-label" id="strengthLabel"></div>
+          <div class="field-msg" id="passMsg"></div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="input-wrap">
+            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" required/>
+            <button type="button" class="toggle-eye" onclick="toggleEye('confirmPassword',this)" aria-label="Show confirm password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-msg" id="confirmPassMsg"></div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="terms"/>
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+        <div class="field-msg" id="termsMsg" style="margin-top:-10px;margin-bottom:12px;"></div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Create Account</button>
+
+        <p class="alt-link">Already have an account? <a href="sign-in.html">Sign in</a></p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<footer>
+  © 2024 Snazzys Shirt ·
+  <a href="main_3.html">Home</a> ·
+  <a href="shipping-info.html">Shipping</a> ·
+  <a href="returns-exchange.html">Returns</a> ·
+  <a href="size-guide.html">Size Guide</a> ·
+  <a href="faq.html">FAQ</a> ·
+  <a href="track-order.html">Track Order</a>
+</footer>
+
+<script>
+function toggleEye(id,btn){
+  const el=document.getElementById(id);
+  const isPwd=el.type==='password';
+  el.type=isPwd?'text':'password';
+  btn.innerHTML=isPwd
+    ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+    :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+}
+
+function checkStrength(val){
+  const fill=document.getElementById('strengthFill');
+  const label=document.getElementById('strengthLabel');
+  if(!val){fill.style.width='0';fill.style.background='';label.textContent='';return;}
+  let score=0;
+  if(val.length>=8)score++;
+  if(val.length>=12)score++;
+  if(/[A-Z]/.test(val))score++;
+  if(/[0-9]/.test(val))score++;
+  if(/[^A-Za-z0-9]/.test(val))score++;
+  const levels=[
+    {w:'20%',c:'#d63838',t:'Very weak'},
+    {w:'40%',c:'#e05c00',t:'Weak'},
+    {w:'60%',c:'#e8a000',t:'Fair'},
+    {w:'80%',c:'#3b82f6',t:'Good'},
+    {w:'100%',c:'#22a06b',t:'Strong'},
+  ];
+  const l=levels[Math.min(score,4)];
+  fill.style.width=l.w;fill.style.background=l.c;
+  label.style.color=l.c;label.textContent=l.t;
+}
+
+function setErr(fieldId,msgId,msg){
+  const el=document.getElementById(fieldId);
+  if(el){el.classList.toggle('err',!!msg);}
+  const m=document.getElementById(msgId);
+  if(m)m.textContent=msg||'';
+}
+
+function validateEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
+function validateName(v){return /^[A-Za-z\u00C0-\u024F '-]{2,}$/.test(v);}
+function validateIndianMobile(v){return /^[6-9]\d{9}$/.test(v);}
+
+document.getElementById('createAccountForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const firstName=document.getElementById('firstName').value.trim();
+  const lastName=document.getElementById('lastName').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const mobile=document.getElementById('mobile').value.trim();
+  const pwd=document.getElementById('password').value;
+  const confirmPwd=document.getElementById('confirmPassword').value;
+  const terms=document.getElementById('terms').checked;
+  let ok=true;
+
+  if(!firstName){setErr('firstName','firstNameMsg','First name is required.');ok=false;}
+  else if(!validateName(firstName)){setErr('firstName','firstNameMsg','Enter a valid first name (letters only, min 2 characters).');ok=false;}
+  else{setErr('firstName','firstNameMsg','');}
+
+  if(!lastName){setErr('lastName','lastNameMsg','Last name is required.');ok=false;}
+  else if(!validateName(lastName)){setErr('lastName','lastNameMsg','Enter a valid last name (letters only, min 2 characters).');ok=false;}
+  else{setErr('lastName','lastNameMsg','');}
+
+  if(!email){setErr('email','emailMsg','Email is required.');ok=false;}
+  else if(!validateEmail(email)){setErr('email','emailMsg','Enter a valid email address.');ok=false;}
+  else{setErr('email','emailMsg','');}
+
+  if(!mobile){setErr('mobile','mobileMsg','Mobile number is required.');ok=false;}
+  else if(!validateIndianMobile(mobile)){setErr('mobile','mobileMsg','Enter a valid 10-digit Indian mobile number (starting with 6–9).');ok=false;}
+  else{setErr('mobile','mobileMsg','');}
+
+  if(!pwd){setErr('password','passMsg','Password is required.');ok=false;}
+  else if(pwd.length<8){setErr('password','passMsg','Password must be at least 8 characters.');ok=false;}
+  else{setErr('password','passMsg','');}
+
+  if(!confirmPwd){setErr('confirmPassword','confirmPassMsg','Please confirm your password.');ok=false;}
+  else if(pwd!==confirmPwd){setErr('confirmPassword','confirmPassMsg','Passwords do not match.');ok=false;}
+  else{setErr('confirmPassword','confirmPassMsg','');}
+
+  if(!terms){document.getElementById('termsMsg').textContent='You must accept the terms to continue.';ok=false;}
+  else{document.getElementById('termsMsg').textContent='';}
+
+  if(!ok)return;
+
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;btn.textContent='Creating account…';
+  setTimeout(()=>{
+    document.getElementById('successBanner').classList.add('show');
+    btn.textContent='Account created!';
+    setTimeout(()=>{window.location.href='main_3.html';},1200);
+  },900);
+});
+
+function socialSignUp(p){alert(p+' sign-up is a demo. Connect your auth provider to enable it.');}
+</script>
+</body></html>
